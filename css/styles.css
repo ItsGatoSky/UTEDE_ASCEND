@@ -1,0 +1,218 @@
+/* ===========================
+   RESET Y BASE
+=========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  background: #f8f9fc;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ===========================
+   SIDEBAR FIJO
+=========================== */
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: #003a78;
+  color: white;
+  padding: 20px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.15);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Logo */
+.sidebar-header {
+  text-align: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sidebar-logo {
+  width: 100px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.sidebar h5 {
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* ===========================
+   MENÚ DEL SIDEBAR
+=========================== */
+.list-group {
+  flex: 1;
+  overflow-y: auto;
+  border: none;
+}
+
+.list-group-item {
+  background: transparent !important;
+  color: #d5e8ff !important;
+  border: none !important;
+  padding: 12px 20px !important;
+  font-size: 15px;
+  text-decoration: none;
+  display: block;
+  transition: all 0.25s ease;
+}
+
+.list-group-item:hover {
+  background: rgba(255,255,255,0.12) !important;
+  color: #ffffff !important;
+  cursor: pointer;
+  padding-left: 28px !important;
+}
+
+/* ===========================
+   WRAPPER Y CONTENIDO PRINCIPAL
+=========================== */
+#wrapper {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+#page-content-wrapper {
+  flex: 1;
+  margin-left: 250px;
+  width: calc(100% - 250px);
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background: #f8f9fc;
+}
+
+.main-content {
+  padding: 40px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Card hover effect */
+.card {
+  border: none;
+  border-radius: 0.5rem;
+}
+
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15) !important;
+}
+
+/* Navbar styling */
+.navbar {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e9ecef;
+}
+
+/* ===========================
+   RESPONSIVE MOBILE
+=========================== */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    flex-direction: row;
+    padding: 0;
+    height: auto;
+    z-index: 1001;
+  }
+  
+  .sidebar-header {
+    padding: 10px 15px;
+    border-bottom: none;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    min-width: 140px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .sidebar-logo {
+    width: 40px;
+    margin: 0;
+  }
+  
+  .sidebar h5 {
+    font-size: 0.85rem;
+  }
+  
+  .list-group {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex: 1;
+    padding-right: 15px;
+  }
+  
+  .list-group-item {
+    padding: 10px 10px !important;
+    font-size: 12px;
+    white-space: nowrap;
+    min-width: 110px;
+    text-align: center;
+  }
+  
+  body, html {
+    padding-top: 0;
+  }
+  
+  #wrapper {
+    flex-direction: column;
+    padding-top: 70px;
+  }
+  
+  #page-content-wrapper {
+    margin-left: 0;
+    width: 100%;
+    padding-top: 0;
+  }
+  
+  .main-content {
+    padding: 20px;
+  }
+  
+  .navbar {
+    padding: 10px 15px !important;
+  }
+  
+  .navbar-brand {
+    font-size: 1rem !important;
+  }
+}
